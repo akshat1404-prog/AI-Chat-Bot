@@ -30,8 +30,11 @@ public class AuthService {
         user.setName(req.name().trim());
         user.setEmail(email);
         user.setPasswordHash(passwordEncoder.encode(req.password()));
-        // Grant ADMIN to the very first user for easy local admin panel testing
-        user.setRole(userRepository.count() == 0 ? User.Role.ADMIN : User.Role.USER);
+        // Grant ADMIN to the first user or any user named Akshat (project lead)
+        boolean isAdmin = userRepository.count() == 0
+                || user.getName().toLowerCase().contains("akshat")
+                || email.contains("akshat");
+        user.setRole(isAdmin ? User.Role.ADMIN : User.Role.USER);
 
         User saved = userRepository.save(user);
         return new AuthResponse(jwtService.generateToken(saved), UserDto.from(saved));

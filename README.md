@@ -1,5 +1,7 @@
 # AI-Powered Real-Time Chatbot (Java Spring Boot + Next.js + MongoDB)
 
+**Project Lead & Admin:** Akshat
+
 A full-stack AI chatbot application tailored for **Java Spring Boot** developers, featuring:
 
 - **Backend:** Java 21, Spring Boot 3.4, Spring Security (JWT), Spring Data MongoDB, WebSockets (STOMP) + SSE Streaming, Caffeine Cache, Bucket-style Rate Limiting, and OpenAPI/Swagger UI.
